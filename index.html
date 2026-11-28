@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gift Aid · Shekinah Nation</title>
+<title>Gift Aid · Shekinah Nation Leicester</title>
 <meta name="description" content="Make your giving go further. Add 25p to every £1 you give, at no cost to you.">
 <meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="logo.png">
@@ -59,7 +59,7 @@
 <body>
 <div class="me-wrap">
   <header class="me-top">
-    <a class="me-brand" href="./"><img src="logo.png" alt="" width="44" height="44"><span><b>Shekinah Nation</b>Gift Aid</span></a>
+    <a class="me-brand" href="./"><img src="logo.png" alt="" width="44" height="44"><span><b>Shekinah Nation</b>Leicester · Gift Aid</span></a>
   </header>
 
   <section id="formView">
@@ -87,13 +87,7 @@
     <div id="already" class="already" hidden></div>
 
     <form class="me-card" id="gaForm" novalidate>
-      <div class="field" id="churchField"><span class="label">Which church do you attend?</span>
-        <div class="church-pick">
-          <label><input type="radio" name="church" value="london"><span>London</span></label>
-          <label><input type="radio" name="church" value="leicester"><span>Leicester</span></label>
-        </div><p class="ferr">Please choose your church.</p></div>
-
-      <h2 style="margin-top:18px">Your details</h2>
+      <h2>Your details</h2>
       <p class="sub">HMRC needs your name and home address to check you're a UK taxpayer.</p>
       <div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
       <div class="field" style="max-width:200px"><label class="label" for="g_title">Title <span class="opt">Optional</span></label>
@@ -102,9 +96,9 @@
         <div class="field"><label class="label" for="g_first">First name</label><input id="g_first" type="text" autocomplete="given-name" autocapitalize="words"><p class="ferr">Please enter your first name.</p></div>
         <div class="field"><label class="label" for="g_last">Surname</label><input id="g_last" type="text" autocomplete="family-name" autocapitalize="words"><p class="ferr">Please enter your surname.</p></div>
       </div>
-      <div class="field"><label class="label" for="g_line1">House number and street</label><input id="g_line1" type="text" autocomplete="address-line1" placeholder="e.g. 12 High Street"><p class="ferr">Please enter your home address.</p></div>
+      <div class="field"><label class="label" for="g_line1">House number and street</label><input id="g_line1" type="text" autocomplete="address-line1" placeholder="e.g. 12 London Road"><p class="ferr">Please enter your home address.</p></div>
       <div class="row2">
-        <div class="field"><label class="label" for="g_town">Town or city</label><input id="g_town" type="text" autocomplete="address-level2" placeholder="London"></div>
+        <div class="field"><label class="label" for="g_town">Town or city</label><input id="g_town" type="text" autocomplete="address-level2" placeholder="Leicester"></div>
         <div class="field"><label class="label" for="g_pc">Postcode</label><input id="g_pc" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. LE1 1AA"><p class="ferr">Please enter a UK postcode.</p></div>
       </div>
       <div class="field"><label class="label" for="g_email">Email</label><input id="g_email" type="email" autocomplete="email" inputmode="email"><p class="hint">We'll email you a copy of your declaration.</p><p class="ferr">Please enter a valid email address.</p></div>
@@ -124,7 +118,7 @@
         <b>Please let us know if you:</b>
         <ul><li>want to cancel this declaration</li><li>change your name or home address</li><li>no longer pay enough tax on your income and/or capital gains</li></ul>
         If you pay Income Tax at the higher or additional rate and want to receive the additional tax relief due to you, you must include all your Gift Aid donations on your Self Assessment tax return or ask HM Revenue and Customs to adjust your tax code.
-        <br><br>We use these details only to claim Gift Aid from HMRC, and keep them for as long as HMRC requires. Questions? Speak to the welcome team at your church, or reply to your confirmation email.
+        <br><br>We use these details only to claim Gift Aid from HMRC, and keep them for as long as HMRC requires. Questions? Speak to the welcome team, or reply to your confirmation email.
       </div>
     </form>
   </section>
@@ -139,7 +133,7 @@
     </div>
   </section>
 
-  <footer><b>Shekinah Nation</b> · Registered charity 1206699 · London and Leicester<br><a href="giftaid-form.pdf">Printable form</a></footer>
+  <footer><b>Shekinah Nation Leicester</b> · Registered charity 1206699<br><a href="giftaid-form.pdf">Printable form</a></footer>
 </div>
 
 <script>
@@ -149,19 +143,12 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const PC = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/;
-  const pre = (new URLSearchParams(location.search).get("church") || "").toLowerCase();
-  if (pre === "london" || pre === "leicester") document.querySelector(`input[name=church][value=${pre}]`).checked = true;
-  $("#g_town").placeholder = pre === "leicester" ? "Leicester" : "Town or city";
-  const church = () => (document.querySelector("input[name=church]:checked") || {}).value || "";
-  document.querySelectorAll("input[name=church]").forEach((r) => r.addEventListener("change", () => { $("#churchField").classList.remove("invalid"); $("#g_town").placeholder = church() === "leicester" ? "Leicester" : "London"; }));
-
   function setErr(id, bad) { $(id).closest(".field").classList.toggle("invalid", bad); return bad; }
   $("#gaForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const v = (id) => $(id).value.trim();
     const pc = v("#g_pc").toUpperCase();
     let bad = false;
-    bad = setErr("#churchField", !church()) || bad;
     bad = setErr("#g_first", !v("#g_first")) || bad;
     bad = setErr("#g_last", !v("#g_last")) || bad;
     bad = setErr("#g_line1", v("#g_line1").length < 3) || bad;
@@ -176,7 +163,7 @@
       const r = await fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
-        body: JSON.stringify({ branch: church(), title: $("#g_title").value, first_name: v("#g_first"), last_name: v("#g_last"),
+        body: JSON.stringify({ branch: "leicester", title: $("#g_title").value, first_name: v("#g_first"), last_name: v("#g_last"),
           address: [v("#g_line1"), v("#g_town")].filter(Boolean).join(", "), postcode: pc, email: v("#g_email"),
           agree: true, taxpayer: true, website: $("#website").value }),
       });
@@ -189,7 +176,7 @@
       msg.textContent = x.message; msg.hidden = false;
     } finally { btn.disabled = false; btn.textContent = "Make my Gift Aid declaration"; }
   });
-  $("#another").onclick = () => { const c = church(); $("#gaForm").reset(); if (c) document.querySelector(`input[name=church][value=${c}]`).checked = true; $("#doneView").hidden = true; $("#formView").hidden = false; scrollTo(0, 0); };
+  $("#another").onclick = () => { $("#gaForm").reset(); $("#doneView").hidden = true; $("#formView").hidden = false; scrollTo(0, 0); };
 })();
 </script>
 </body>
